@@ -1,0 +1,38 @@
+codigo,etiqueta,grupo_reglas
+aplicacion_material_vegetal_picado,"Aplicación material vegetal picado",limpieza
+cerramiento,"Cerramiento",limpieza
+cicatrizacion,"Cicatrización",limpieza
+control_fitosanitario,"Control fitosanitario",limpieza
+drenaje_del_terreno,"Drenaje del terreno",limpieza
+drench,"Drench",limpieza
+duchas,"Duchas",limpieza
+eliminacion_de_cerramiento,"Eliminación de cerramiento",limpieza
+eliminacion_de_piso_duro,"Eliminación de piso duro",limpieza
+endoterapia,"Endoterapia",limpieza
+fertilizacion,"Fertilización",limpieza
+inhibidores_de_crecimiento,"Inhibidores de crecimiento",limpieza
+inventario_inicial,"Inventario inicial",inventario_inicial
+limpieza,"Limpieza",limpieza
+mantenimiento,"Mantenimiento",limpieza
+monitoreo_de_variables_dasometricas,"Monitoreo de variables dasométricas",monitoreo
+plateo,"Plateo",limpieza
+poda_de_aclareo,"Poda de aclareo",poda
+poda_de_correccion,"Poda de corrección",poda
+poda_de_estabilidad_compensacion,"Poda de estabilidad - compensación",poda
+poda_de_formacion,"Poda de formación",poda
+poda_de_mantenimiento,"Poda de mantenimiento",poda
+poda_de_raices,"Poda de raíces",poda
+poda_de_realce,"Poda de realce",poda
+poda_de_reduccion_de_copa,"Poda de reducción de copa",poda
+poda_en_tunel,"Poda en túnel",poda
+poda_en_v,"Poda en V",poda
+podas,"Podas",poda
+reconstruccion_de_anden,"Reconstrucción de andén",limpieza
+retiro_arbol_volcado,"Retiro árbol volcado",retiro_arbol_volcado
+siembra,"Siembra",siembra
+tala,"Tala",tala
+tomografia,"Tomografía",limpieza
+trasplante,"Trasplante",trasplante
+tutor,"Tutor",limpieza
+visita_amva,"Visita AMVA",limpieza
+visita_municipio_arbol_en_riesgo,"Visita Municipio Árbol en Riesgo",limpieza

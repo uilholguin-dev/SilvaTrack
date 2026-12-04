@@ -1,0 +1,10 @@
+codigo,etiqueta,fase
+borrador,Borrador,v1
+revisado,Revisado,v1
+exportado,Exportado al SAU,v1
+ingreso,Ingreso,2
+vb_interventor,VB Interventor,2
+aprobado,Aprobado,2
+no_aprobado_interventor,NO aprobado por el interventor,2
+no_aprobado_funcionario,NO aprobado por el funcionario,2
+eliminado,Eliminado,v1

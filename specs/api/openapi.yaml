@@ -1,0 +1,289 @@
+openapi: 3.1.0
+info:
+  title: SilvaTrack API
+  version: 1.0.0
+  description: |
+    Contrato de la API v1 de SilvaTrack (specs/CONTRATO.md §6 y §12).
+    En la v1 solo existe el rol Contratista (decisión D-03).
+    Los esquemas definitivos se generan desde packages/shared con zod-to-openapi;
+    este archivo es la referencia aprobada y la prueba de contrato lo compara con las respuestas reales.
+servers:
+  - url: /api/v1
+security:
+  - bearer: []
+
+paths:
+  /auth/login:
+    post:
+      summary: Inicia sesión
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Login' }
+      responses:
+        '200': { description: Tokens, content: { application/json: { schema: { $ref: '#/components/schemas/Sesion' } } } }
+        '401': { $ref: '#/components/responses/Problema' }
+  /auth/refresh:
+    post:
+      summary: Renueva el token de acceso
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [refresh_token], properties: { refresh_token: { type: string } } }
+      responses:
+        '200': { description: Nuevo token, content: { application/json: { schema: { type: object, properties: { access_token: { type: string } } } } } }
+        '401': { $ref: '#/components/responses/Problema' }
+  /catalogos:
+    get:
+      summary: Catálogos y especies cambiados desde una versión (HU-06, HU-08)
+      parameters:
+        - { name: desde, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        '200':
+          description: Catálogos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version: { type: integer }
+                  catalogo: { type: array, items: { $ref: '#/components/schemas/ItemCatalogo' } }
+                  especies: { type: array, items: { $ref: '#/components/schemas/Especie' } }
+  /proyectos:
+    get:
+      summary: Lista los proyectos del usuario con conteos por estado (HU-03)
+      responses:
+        '200': { description: Proyectos, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Proyecto' } } } } }
+    post:
+      summary: Crea un proyecto (HU-01)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ProyectoNuevo' } } }
+      responses:
+        '201': { description: Creado, content: { application/json: { schema: { $ref: '#/components/schemas/Proyecto' } } } }
+        '400': { $ref: '#/components/responses/Problema' }
+  /proyectos/{id}:
+    patch:
+      summary: Edita un proyecto (HU-01)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/ProyectoNuevo'
+                - type: object
+                  required: [version]
+                  properties: { version: { type: integer } }
+      responses:
+        '200': { description: Actualizado, content: { application/json: { schema: { $ref: '#/components/schemas/Proyecto' } } } }
+        '409': { $ref: '#/components/responses/Problema' }
+  /sync/push:
+    post:
+      summary: Sube un lote de cambios locales, idempotente (HU-12)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [proyecto_id, cambios]
+              properties:
+                proyecto_id: { type: string, format: uuid }
+                cambios: { type: array, maxItems: 200, items: { $ref: '#/components/schemas/Cambio' } }
+      responses:
+        '200':
+          description: Resultado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  aplicados: { type: array, items: { type: string, format: uuid } }
+                  conflictos: { type: array, items: { $ref: '#/components/schemas/Conflicto' } }
+                  cursor: { type: integer }
+        '400': { $ref: '#/components/responses/Problema' }
+  /sync/pull:
+    get:
+      summary: Baja los cambios desde un cursor (HU-12)
+      parameters:
+        - { name: proyecto, in: query, required: true, schema: { type: string, format: uuid } }
+        - { name: desde, in: query, required: true, schema: { type: integer, minimum: 0 } }
+      responses:
+        '200':
+          description: Cambios
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  cambios: { type: array, items: { $ref: '#/components/schemas/Cambio' } }
+                  cursor: { type: integer }
+                  hay_mas: { type: boolean }
+  /fotos/firma:
+    post:
+      summary: Pide una URL firmada para subir una foto (HU-09)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [intervencion_id, sha256, bytes]
+              properties:
+                intervencion_id: { type: string, format: uuid }
+                sha256: { type: string, pattern: '^[a-f0-9]{64}$' }
+                bytes: { type: integer, maximum: 5000000 }
+      responses:
+        '200':
+          description: URL firmada (vence en 10 min)
+          content:
+            application/json:
+              schema: { type: object, properties: { upload_url: { type: string }, storage_path: { type: string } } }
+  /revision:
+    get:
+      summary: Lista de revisión con filtros (HU-19)
+      parameters:
+        - { name: proyecto, in: query, required: true, schema: { type: string, format: uuid } }
+        - { name: estado, in: query, schema: { $ref: '#/components/schemas/EstadoFlujo' } }
+        - { name: tipo, in: query, schema: { type: string } }
+        - { name: desde, in: query, schema: { type: string, format: date } }
+        - { name: hasta, in: query, schema: { type: string, format: date } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: Página de resultados
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Intervencion' } }
+                  cursor: { type: [string, 'null'] }
+  /intervenciones/{id}/transicion:
+    post:
+      summary: Cambia el estado del flujo (HU-19)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [accion, version]
+              properties:
+                accion: { type: string, enum: [revisar, reabrir, marcar_exportado] }
+                observacion: { type: string, minLength: 10, description: 'Obligatoria al reabrir (VAL-05)' }
+                version: { type: integer }
+      responses:
+        '200': { description: Intervención actualizada, content: { application/json: { schema: { $ref: '#/components/schemas/Intervencion' } } } }
+        '409': { $ref: '#/components/responses/Problema' }
+        '422': { $ref: '#/components/responses/Problema' }
+  /exportes/{proyecto}:
+    get:
+      summary: Exporta los registros revisados (HU-16, HU-17)
+      parameters:
+        - { name: proyecto, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: formato, in: query, required: true, schema: { type: string, enum: [sau-xlsx, csv, geojson, shp] } }
+      responses:
+        '200': { description: Archivo, content: { application/octet-stream: {} } }
+  /individuos/{id}/ficha.pdf:
+    get:
+      summary: Ficha técnica del árbol (HU-18)
+      parameters: [ { $ref: '#/components/parameters/Id' } ]
+      responses:
+        '200': { description: PDF, content: { application/pdf: {} } }
+
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+  responses:
+    Problema:
+      description: Error (RFC 9457)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problema' }
+  schemas:
+    Login:
+      type: object
+      required: [email, password]
+      properties: { email: { type: string, format: email }, password: { type: string } }
+    Sesion:
+      type: object
+      properties:
+        access_token: { type: string }
+        refresh_token: { type: string }
+        usuario: { type: object, properties: { id: { type: string, format: uuid }, email: { type: string } } }
+    ItemCatalogo:
+      type: object
+      properties: { tipo: { type: string }, codigo: { type: string }, etiqueta: { type: string }, activo: { type: boolean } }
+    Especie:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        nombre_cientifico: { type: string }
+        nombres_comunes: { type: array, items: { type: string } }
+        familia: { type: string }
+        procedencia: { type: [string, 'null'] }
+    ProyectoNuevo:
+      type: object
+      required: [id, nombre, contrato, municipio, fecha_inicio_contrato]
+      properties:
+        id: { type: string, format: uuid }
+        nombre: { type: string, minLength: 1 }
+        contrato: { type: string, minLength: 1 }
+        municipio: { type: string }
+        comuna: { type: [string, 'null'] }
+        plantilla: { type: string, default: estandar }
+        fecha_inicio_contrato: { type: string, format: date }
+    Proyecto:
+      allOf:
+        - $ref: '#/components/schemas/ProyectoNuevo'
+        - type: object
+          properties:
+            estado: { type: string, enum: [activo, cerrado] }
+            version: { type: integer }
+            conteos: { type: object, additionalProperties: { type: integer } }
+    EstadoFlujo:
+      type: string
+      enum: [borrador, revisado, exportado, eliminado]
+    Intervencion:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        individuo_id: { type: string, format: uuid }
+        tipo_intervencion: { type: string }
+        fecha: { type: string, format: date }
+        estado_flujo: { $ref: '#/components/schemas/EstadoFlujo' }
+        observacion: { type: [string, 'null'] }
+        version: { type: integer }
+    Cambio:
+      type: object
+      required: [entidad, id, op, version_base]
+      properties:
+        entidad: { type: string, enum: [individuo, intervencion, medicion, condicion, foto] }
+        id: { type: string, format: uuid }
+        op: { type: string, enum: [upsert, delete] }
+        version_base: { type: integer, minimum: 0 }
+        datos: { type: object }
+    Conflicto:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        version_servidor: { type: integer }
+        datos_servidor: { type: object }
+    Problema:
+      type: object
+      properties:
+        type: { type: string, enum: [validacion, no_autenticado, sin_permiso, no_encontrado, conflicto_version, transicion_invalida, limite] }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        errors: { type: array, items: { type: object, properties: { campo: { type: string }, regla: { type: string }, mensaje: { type: string } } } }
