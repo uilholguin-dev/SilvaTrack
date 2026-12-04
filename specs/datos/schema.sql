@@ -1,7 +1,7 @@
 -- SilvaTrack · esquema v1.0 (contrato de datos). Fuente: specs/CONTRATO.md §11
-create extension if not exists postgis;
+create extension if not exists postgis with schema extensions;
 create schema if not exists silvatrack;
-set search_path = silvatrack, public;
+set search_path = silvatrack, public, extensions;
 
 -- HU-07: DAP equivalente = sqrt(sum((CAP/pi)^2)), redondeado a 1 decimal
 create or replace function silvatrack.dap_equivalente(cap numeric[])
@@ -24,16 +24,19 @@ create table catalogo (
   primary key (tipo, codigo)
 );
 
+-- Campos alineados con el módulo "Buscar Especies" del SAU (specs/catalogos/especie.csv)
+create extension if not exists pg_trgm with schema extensions;
 create table especie (
-  id uuid primary key,
+  id uuid primary key default gen_random_uuid(),
   nombre_cientifico text not null unique,
   nombres_comunes text[] not null default '{}',
   familia text not null,
-  procedencia text,                -- nativa | introducida
-  forma_crecimiento text           -- arbol | palma | arbusto | helecho | bambu | ...
+  habito_crecimiento text,         -- catálogo habito_crecimiento
+  tipo_origen text,                -- catálogo tipo_origen
+  activo boolean not null default true
 );
-create index especie_busqueda on especie using gin (
-  to_tsvector('spanish', nombre_cientifico || ' ' || array_to_string(nombres_comunes, ' ')));
+-- HU-06: búsqueda difusa en el servidor (en el celular la hace SQLite)
+create index especie_busqueda_cientifico on especie using gin (lower(nombre_cientifico) gin_trgm_ops);
 
 create table proyecto (
   id uuid primary key, nombre text not null, contrato text not null,
