@@ -186,7 +186,7 @@ Ocho entidades. Todas usan UUID v7 generado en el celular para poder crear regis
 | `medicion` | intervencion\_id, altura\_total\_m, altura\_copa\_m, diametro\_copa\_m, n\_tallos, cap\_cm\[\], dap\_cm (calculado) | dap\_cm = √(Σ (cap/π)²); 0 < altura ≤ 60 |
 | `condicion` | intervencion\_id, estado\_arbol, fenologia{florecido, fructificado, defoliado}, riesgo, agentes\_dano\[\], sintomas\_dano\[\], entorno, recomendaciones\[\] | valores solo de catálogo |
 | `foto` | intervencion\_id, uri\_local, url\_remota, tomada\_en, geom, sha256 | 1 a 6 por intervención; se sube después del registro |
-| `especie` | nombre\_cientifico, nombres\_comunes\[\], familia, procedencia, forma\_crecimiento | catálogo de \~1.750 especies sembrado desde el SAU |
+| `especie` | nombre\_cientifico, nombres\_comunes\[\], familia, habito\_crecimiento, tipo\_origen, activo | catálogo de 813 especies tomado del módulo Buscar Especies del SAU |
 | `auditoria` | entidad, entidad\_id, accion, usuario\_id, antes (JSON), despues (JSON), ocurrido\_en | solo se agrega; nunca se edita |
 
 **Catálogos (tabla `catalogo`: tipo, codigo, etiqueta, activo).** Se cargan los del SAU:
@@ -396,9 +396,17 @@ Decidido el 3 de diciembre de 2026: TypeScript en todo el sistema, un monorepo y
 Es Postgres con PostGIS en Supabase, en el esquema `silvatrack`. Este SQL es el contrato: va a `specs/datos/schema.sql`, y Drizzle lo replica como migración. En el celular, SQLite tiene las mismas tablas, con la geometría guardada como `lat` y `lng` en lugar de PostGIS.
 
 ```sql
-create extension if not exists postgis;
+create extension if not exists postgis with schema extensions;
 create schema if not exists silvatrack;
-set search_path = silvatrack, public;
+set search_path = silvatrack, public, extensions;
+
+-- HU-07: DAP equivalente = sqrt(sum((CAP/pi)^2)), redondeado a 1 decimal
+create or replace function silvatrack.dap_equivalente(cap numeric[])
+returns numeric language sql immutable as $$
+  select case when cap is null or cardinality(cap) = 0 then null
+         else round(sqrt(sum(power(c / pi(), 2)))::numeric, 1) end
+  from unnest(cap) as c
+$$;
 
 -- Columnas comunes en todas las tablas:
 -- id uuid primary key (UUID v7 generado en el celular), created_at, updated_at timestamptz,
@@ -413,16 +421,19 @@ create table catalogo (
   primary key (tipo, codigo)
 );
 
+-- Campos alineados con el módulo "Buscar Especies" del SAU (specs/catalogos/especie.csv)
+create extension if not exists pg_trgm with schema extensions;
 create table especie (
-  id uuid primary key,
+  id uuid primary key default gen_random_uuid(),
   nombre_cientifico text not null unique,
   nombres_comunes text[] not null default '{}',
   familia text not null,
-  procedencia text,                -- nativa | introducida
-  forma_crecimiento text           -- arbol | palma | arbusto | helecho | bambu | ...
+  habito_crecimiento text,         -- catálogo habito_crecimiento
+  tipo_origen text,                -- catálogo tipo_origen
+  activo boolean not null default true
 );
-create index especie_busqueda on especie using gin (
-  to_tsvector('spanish', nombre_cientifico || ' ' || array_to_string(nombres_comunes, ' ')));
+-- HU-06: búsqueda difusa en el servidor (en el celular la hace SQLite)
+create index especie_busqueda_cientifico on especie using gin (lower(nombre_cientifico) gin_trgm_ops);
 
 create table proyecto (
   id uuid primary key, nombre text not null, contrato text not null,
