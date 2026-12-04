@@ -1,7 +1,7 @@
 # Catálogos pendientes de transcribir (Guía SAU 2025, cap. 2 y 4)
 
-- [ ] forma_crecimiento
-- [ ] procedencia
+- [x] forma_crecimiento (habito_crecimiento.csv)
+- [x] procedencia (tipo_origen.csv)
 - [ ] estado_madurez
 - [ ] ubicacion / localizacion
 - [ ] estado_arbol
@@ -10,16 +10,10 @@
 - [ ] entorno
 - [ ] recomendaciones
 
-## Especies (estado al 2026-12-03)
+## Especies
 
-Fuente: `especies sau.xlsx` (copiado de los desplegables del SAU).
+**Resuelto el 2026-12-03.** `especie.csv` tiene 812 especies del SAU (módulo Buscar Especies), con nombre científico,
+familia, nombres comunes (separados por `|`), hábito de crecimiento, tipo de origen y si está activa.
+Se quitaron 4 especies de prueba, 14 duplicadas y 3 sin nombre científico.
 
-- `especie_nombre_cientifico.csv`: 1.069 nombres científicos, sin las especies de prueba del SAU (pruebav5, pruebaSebas, etc.).
-- `especie_nombre_comun.csv`: 759 nombres comunes; 125 llegaron con tildes dañadas (columna `tildes_danadas = si`).
-
-Pendiente antes del sprint S2 (HU-06):
-
-- [ ] Relación nombre científico ↔ nombre común ↔ familia. El archivo no la trae.
-      Fuente recomendada: SAU → Gestionar Árbol → **Buscar Especies** → Buscar sin filtros (833 especies con
-      familia, nombre común, nombre científico, hábito de crecimiento y tipo de origen). Exportar o copiar esa tabla.
-- [ ] Corregir las 125 tildes dañadas (salen del mismo export si se guarda en UTF-8).
+- [ ] 105 especies no tienen nombre común en el SAU: la búsqueda de HU-06 las encuentra solo por nombre científico.
