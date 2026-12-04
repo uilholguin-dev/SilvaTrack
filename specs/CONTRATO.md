@@ -685,7 +685,7 @@ Costos que se deben prever antes del piloto: el plan Hobby de Vercel es solo par
 
 Estas preguntas deben cerrarse antes de terminar la fase 0. Cada una se resuelve con un ADR o con un cambio en este contrato.
 
-- [ ] Crear el proyecto en Supabase, el proyecto en Vercel y las claves de Google Maps (Android y web) con alertas de presupuesto.
+- [x] Crear el proyecto en Supabase, el proyecto en Vercel y las claves de Google Maps (Android y web) con alertas de presupuesto.
 - [ ] Transcribir los catálogos de la Guía SAU 2025 (cap. 2 y 4): forma de crecimiento, procedencia, estado de madurez, estado, riesgo, daños, entorno y recomendaciones.
 - [ ] Verificar la matriz de la sección 5 contra la página 65 de la guía.
 - [ ] Conseguir un archivo de cargue real del SAU para fijar las columnas exactas del exporte (HU-16).
