@@ -1,0 +1,84 @@
+tipo	codigo	etiqueta	orden
+copa	amplia	Amplia	1
+copa	estrecha	Estrecha	2
+copa	grande	Grande	3
+copa	mediana	Mediana	4
+copa	pequena	Pequeña	5
+copa	sin_informacion	Sin Información	6
+crecimiento	lento	Lento	1
+crecimiento	mediano	Mediano	2
+crecimiento	rapido	Rápido	3
+crecimiento	sin_informacion	Sin Información	4
+estado_flujo	borrador	Borrador	1
+estado_flujo	revisado	Revisado	2
+estado_flujo	exportado	Exportado al SAU	3
+estado_flujo	ingreso	Ingreso	4
+estado_flujo	vb_interventor	VB Interventor	5
+estado_flujo	aprobado	Aprobado	6
+estado_flujo	no_aprobado_interventor	NO aprobado por el interventor	7
+estado_flujo	no_aprobado_funcionario	NO aprobado por el funcionario	8
+estado_flujo	eliminado	Eliminado	9
+habito_crecimiento	arbol	Árbol	1
+habito_crecimiento	arbusto	Arbusto	2
+habito_crecimiento	herbacea	Herbácea	3
+habito_crecimiento	palma	Palma	4
+habito_crecimiento	sin_informacion	Sin Información	5
+longevidad	corta	Corta	1
+longevidad	media	Media	2
+longevidad	prolongada	Prolongada	3
+longevidad	sin_informacion	Sin Información	4
+municipio	barbosa	Barbosa	1
+municipio	bello	Bello	2
+municipio	caldas	Caldas	3
+municipio	copacabana	Copacabana	4
+municipio	envigado	Envigado	5
+municipio	girardota	Girardota	6
+municipio	itagui	Itagüí	7
+municipio	la_estrella	La Estrella	8
+municipio	medellin	Medellín	9
+municipio	sabaneta	Sabaneta	10
+tipo_arbol	comun	Común	1
+tipo_arbol	especial	Especial	2
+tipo_arbol	patrimonio_cultural	Patrimonio Cultural	3
+tipo_intervencion	aplicacion_material_vegetal_picado	Aplicación material vegetal picado	1
+tipo_intervencion	cerramiento	Cerramiento	2
+tipo_intervencion	cicatrizacion	Cicatrización	3
+tipo_intervencion	control_fitosanitario	Control fitosanitario	4
+tipo_intervencion	drenaje_del_terreno	Drenaje del terreno	5
+tipo_intervencion	drench	Drench	6
+tipo_intervencion	duchas	Duchas	7
+tipo_intervencion	eliminacion_de_cerramiento	Eliminación de cerramiento	8
+tipo_intervencion	eliminacion_de_piso_duro	Eliminación de piso duro	9
+tipo_intervencion	endoterapia	Endoterapia	10
+tipo_intervencion	fertilizacion	Fertilización	11
+tipo_intervencion	inhibidores_de_crecimiento	Inhibidores de crecimiento	12
+tipo_intervencion	inventario_inicial	Inventario inicial	13
+tipo_intervencion	limpieza	Limpieza	14
+tipo_intervencion	mantenimiento	Mantenimiento	15
+tipo_intervencion	monitoreo_de_variables_dasometricas	Monitoreo de variables dasométricas	16
+tipo_intervencion	plateo	Plateo	17
+tipo_intervencion	poda_de_aclareo	Poda de aclareo	18
+tipo_intervencion	poda_de_correccion	Poda de corrección	19
+tipo_intervencion	poda_de_estabilidad_compensacion	Poda de estabilidad - compensación	20
+tipo_intervencion	poda_de_formacion	Poda de formación	21
+tipo_intervencion	poda_de_mantenimiento	Poda de mantenimiento	22
+tipo_intervencion	poda_de_raices	Poda de raíces	23
+tipo_intervencion	poda_de_realce	Poda de realce	24
+tipo_intervencion	poda_de_reduccion_de_copa	Poda de reducción de copa	25
+tipo_intervencion	poda_en_tunel	Poda en túnel	26
+tipo_intervencion	poda_en_v	Poda en V	27
+tipo_intervencion	podas	Podas	28
+tipo_intervencion	reconstruccion_de_anden	Reconstrucción de andén	29
+tipo_intervencion	retiro_arbol_volcado	Retiro árbol volcado	30
+tipo_intervencion	siembra	Siembra	31
+tipo_intervencion	tala	Tala	32
+tipo_intervencion	tomografia	Tomografía	33
+tipo_intervencion	trasplante	Trasplante	34
+tipo_intervencion	tutor	Tutor	35
+tipo_intervencion	visita_amva	Visita AMVA	36
+tipo_intervencion	visita_municipio_arbol_en_riesgo	Visita Municipio Árbol en Riesgo	37
+tipo_origen	nativa	Nativa	1
+tipo_origen	introducida	Introducida	2
+tipo_origen	endemica	Endémica	3
+tipo_origen	desconocido	Desconocido	4
+tipo_origen	sin_informacion	Sin Información	5
