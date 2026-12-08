@@ -1,4 +1,4 @@
-import { proyectosConMismoContrato, validarProyectoNuevo, type ProyectoNuevo } from '@silvatrack/shared';
+import { nombreRepetido, proyectosConMismoContrato, validarProyectoNuevo, type ProyectoNuevo } from '@silvatrack/shared';
 import type { RepoProyectos } from './tipos';
 
 export type ResultadoCrear =
@@ -22,8 +22,12 @@ export async function crearProyecto(
   if (!validacion.ok) return { tipo: 'invalido', errores: validacion.errores };
 
   const proyecto = validacion.datos;
+  const existentes = await repo.listar();
+  if (nombreRepetido(proyecto.nombre, existentes)) {
+    return { tipo: 'invalido', errores: { nombre: 'Ya tienes un proyecto con ese nombre' } };
+  }
   if (!opciones.confirmarContratoDuplicado) {
-    const repetidos = proyectosConMismoContrato(proyecto.contrato, await repo.listar());
+    const repetidos = proyectosConMismoContrato(proyecto.contrato, existentes);
     if (repetidos.length > 0) return { tipo: 'confirmar_contrato', proyectos: repetidos.map((p) => p.nombre) };
   }
 

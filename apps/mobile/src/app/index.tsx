@@ -5,7 +5,7 @@ import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { cargarPanel } from '../proyectos/panel';
 import type { ProyectoResumen } from '../proyectos/tipos';
 import { useRepoProyectos } from '../proyectos/useRepoProyectos';
-import { colores } from '../ui/colores';
+import { colores, tamanos } from '../ui/colores';
 
 const etiquetaMunicipio = (codigo: string) => MUNICIPIOS.find((m) => m.codigo === codigo)?.etiqueta ?? codigo;
 
@@ -60,14 +60,14 @@ export default function Panel() {
 const estilos = StyleSheet.create({
   contenedor: { flex: 1, backgroundColor: colores.fondo },
   lista: { padding: 16, gap: 12 },
-  vacio: { color: colores.gris, textAlign: 'center', marginTop: 32 },
+  vacio: { color: colores.gris, textAlign: 'center', marginTop: 32, fontSize: 17 },
   tarjeta: { borderWidth: 1, borderColor: colores.borde, borderRadius: 12, padding: 16, gap: 4 },
-  nombre: { fontSize: 17, fontWeight: '600', color: colores.texto },
-  detalle: { color: colores.gris },
-  total: { color: colores.verde, fontWeight: '600', marginTop: 4 },
-  desglose: { color: colores.gris, fontSize: 13 },
-  acciones: { flexDirection: 'row', gap: 20, marginTop: 8 },
-  accion: { color: colores.verde, fontWeight: '600' },
-  boton: { margin: 16, backgroundColor: colores.verde, borderRadius: 12, padding: 16, alignItems: 'center' },
-  textoBoton: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  nombre: { fontSize: 20, fontWeight: '700', color: colores.texto },
+  detalle: { color: colores.gris, fontSize: 16 },
+  total: { color: colores.verde, fontWeight: '700', marginTop: 4, fontSize: 17 },
+  desglose: { color: colores.gris, fontSize: 15 },
+  acciones: { flexDirection: 'row', gap: 24, marginTop: 4 },
+  accion: { color: colores.verde, fontWeight: '700', fontSize: 17, paddingVertical: 12 },
+  boton: { margin: 16, backgroundColor: colores.verde, borderRadius: 12, minHeight: tamanos.altoTactil + 4, alignItems: 'center', justifyContent: 'center' },
+  textoBoton: { color: '#fff', fontSize: tamanos.boton, fontWeight: '700' },
 });

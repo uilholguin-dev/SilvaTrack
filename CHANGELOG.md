@@ -5,6 +5,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) · Versiona
 ## [Sin publicar]
 
 ### Agregado
+- HU-01 · CA-01.4: no se permiten dos proyectos con el mismo nombre.
+- Formulario de proyecto: calendario para la fecha, Medellín por defecto, plantilla oculta (solo existe la estándar) y textos y botones más grandes para usar en campo.
 - HU-02 · Cargar mapa MBTiles: validación del archivo, extracción de teselas (TMS a XYZ) con su metadata.json, carga al crear el proyecto o desde el Panel y pantalla de mapa sin conexión (CA-02.1 a CA-02.6, D-07).
 - Migración local v3: `proyecto.mbtiles_ref`.
 - `app.config.ts`: la clave de Google Maps para Android se lee de `EXPO_PUBLIC_GOOGLE_MAPS_ANDROID_KEY`.

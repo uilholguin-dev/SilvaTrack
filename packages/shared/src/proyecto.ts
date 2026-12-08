@@ -48,3 +48,11 @@ export function proyectosConMismoContrato<T extends { contrato: string; estado: 
   const buscado = normalizar(contrato);
   return proyectos.filter((p) => p.estado === 'activo' && normalizar(p.contrato) === buscado);
 }
+
+const normalizarNombre = (nombre: string) => nombre.trim().replace(/\s+/g, ' ').toLowerCase();
+
+/** HU-01 · CA-01.4 · el nombre ya lo usa otro proyecto (sin importar mayúsculas ni espacios). */
+export function nombreRepetido(nombre: string, proyectos: readonly { nombre: string }[]): boolean {
+  const buscado = normalizarNombre(nombre);
+  return proyectos.some((p) => normalizarNombre(p.nombre) === buscado);
+}

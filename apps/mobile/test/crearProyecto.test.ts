@@ -47,4 +47,12 @@ describe('HU-01 · Crear proyecto', () => {
     expect(panel).toHaveLength(1);
     expect(panel[0]).toMatchObject({ nombre: 'Arbolado Comuna 11', estado: 'activo', total_individuos: 0 });
   });
+
+  it('CA-01.4 · un nombre que ya usa otro proyecto se rechaza y marca el campo', async () => {
+    const repo = new RepoProyectosEnMemoria();
+    await crearProyecto(repo, { ...entrada, contrato: 'CT-1' }, { nuevoId });
+    const r = await crearProyecto(repo, { ...entrada, nombre: '  arbolado   comuna 11 ', contrato: 'CT-2' }, { nuevoId });
+    expect(r).toEqual({ tipo: 'invalido', errores: { nombre: 'Ya tienes un proyecto con ese nombre' } });
+    expect(await repo.listar()).toHaveLength(1);
+  });
 });

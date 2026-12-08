@@ -51,3 +51,11 @@ describe('HU-01 · Datos de un proyecto nuevo', () => {
     expect(MUNICIPIOS.map((m) => m.codigo)).toEqual(codigos);
   });
 });
+
+describe('HU-01 · Nombre único (CA-01.4)', () => {
+  it('compara sin mayúsculas ni espacios de más', async () => {
+    const { nombreRepetido } = await import('../src/proyecto');
+    expect(nombreRepetido(' arbolado  COMUNA 11', [{ nombre: 'Arbolado Comuna 11' }])).toBe(true);
+    expect(nombreRepetido('Arbolado Comuna 12', [{ nombre: 'Arbolado Comuna 11' }])).toBe(false);
+  });
+});

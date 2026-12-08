@@ -78,6 +78,7 @@ Son 18 historias en 7 épicas. Cada criterio se escribe como Dado / Cuando / Ent
 - CA-01.1 Dado un nombre vacío, cuando pulso Crear, entonces la app no guarda y marca el campo.
 - CA-01.2 Dado un contrato que ya existe en otro proyecto activo, cuando guardo, entonces se pide confirmación.
 - CA-01.3 Dado un proyecto creado, cuando vuelvo al Panel, entonces aparece con 0 individuos.
+- CA-01.4 Dado un nombre que ya usa otro proyecto del Contratista (sin importar mayúsculas ni espacios), cuando guardo, entonces se rechaza y se marca el campo (regla `nombre único` de la sección 4; en la v1 la organización es el Contratista).
 
 **HU-02 · Cargar mapa MBTiles (M).** Como Técnico quiero cargar un archivo .mbtiles para ver la ortofoto sin señal.
 
