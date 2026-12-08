@@ -5,6 +5,9 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) · Versiona
 ## [Sin publicar]
 
 ### Agregado
+- HU-04 · Capturar punto: GPS en vivo con su precisión, confirmación o ajuste en el mapa si es peor que 10 m, aviso de duplicado a menos de 1 m y código ARB editable (CA-04.1 a CA-04.3). Los árboles aparecen en el mapa del proyecto.
+- Migración local v4: `individuo.lat`, `lng`, `precision_m` y `capturado_en`.
+- `@silvatrack/shared`: reglas de ubicación (precisión máxima, distancia y vecinos cercanos).
 - HU-01 · CA-01.4: no se permiten dos proyectos con el mismo nombre.
 - Formulario de proyecto: calendario para la fecha, Medellín por defecto, plantilla oculta (solo existe la estándar) y textos y botones más grandes para usar en campo.
 - HU-02 · Cargar mapa MBTiles: validación del archivo, extracción de teselas (TMS a XYZ) con su metadata.json, carga al crear el proyecto o desde el Panel y pantalla de mapa sin conexión (CA-02.1 a CA-02.6, D-07).

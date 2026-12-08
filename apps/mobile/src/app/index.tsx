@@ -36,11 +36,9 @@ export default function Panel() {
             <Text style={estilos.total}>{textoTotalArboles(item.total_individuos)}</Text>
             {item.total_individuos > 0 ? <Text style={estilos.desglose}>{textoDesglose(item.conteos)}</Text> : null}
             <View style={estilos.acciones}>
-              {item.mbtiles_ref ? (
-                <Pressable onPress={() => router.push(`/proyecto/${item.id}/mapa`)} accessibilityRole="button">
-                  <Text style={estilos.accion}>Ver mapa</Text>
-                </Pressable>
-              ) : null}
+              <Pressable onPress={() => router.push(`/proyecto/${item.id}/mapa`)} accessibilityRole="button">
+                <Text style={estilos.accion}>Mapa y captura</Text>
+              </Pressable>
               <Pressable onPress={() => router.push(`/proyecto/${item.id}/ortofoto`)} accessibilityRole="button">
                 <Text style={estilos.accion}>{item.mbtiles_ref ? 'Cambiar ortofoto' : 'Cargar ortofoto'}</Text>
               </Pressable>

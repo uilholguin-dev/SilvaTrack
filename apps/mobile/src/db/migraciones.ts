@@ -3,6 +3,7 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 /**
  * Esquema local (espejo de specs/datos/schema.sql). Cada historia agrega su migración.
  * v1 · HU-01: proyecto, e individuo con lo mínimo para contar árboles (HU-04 completa sus columnas).
+ * v4 · HU-04: individuo.lat, lng, precision_m y capturado_en (en el servidor van a geom y precision_m).
  * v3 · HU-02: proyecto.mbtiles_ref, la carpeta de la ortofoto extraída (D-07).
  * v2 · HU-03: intervencion con lo necesario para el estado del Panel (HU-10 completa sus columnas).
  */
@@ -42,6 +43,10 @@ const MIGRACIONES: string[] = [
    create index intervencion_individuo on intervencion (individuo_id);
    create index individuo_proyecto on individuo (proyecto_id);`,
   `alter table proyecto add column mbtiles_ref text;`,
+  `alter table individuo add column lat real;
+   alter table individuo add column lng real;
+   alter table individuo add column precision_m real;
+   alter table individuo add column capturado_en text;`,
 ];
 
 export async function migrar(db: SQLiteDatabase): Promise<void> {

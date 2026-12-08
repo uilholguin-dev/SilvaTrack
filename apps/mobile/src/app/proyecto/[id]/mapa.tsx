@@ -1,58 +1,75 @@
-import { useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import MapView, { LocalTile, PROVIDER_GOOGLE, type Region } from 'react-native-maps';
-import { leerMetadatos, plantillaTeselas } from '../../../mapa/expoMbtiles';
-import type { MetadatosOrtofoto } from '../../../mapa/mbtiles';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Marker } from 'react-native-maps';
+import type { IndividuoEnMapa } from '../../../individuos/tipos';
+import { useRepoIndividuos } from '../../../individuos/useRepoIndividuos';
+import { MapaProyecto } from '../../../mapa/MapaProyecto';
 import type { ProyectoResumen } from '../../../proyectos/tipos';
 import { useRepoProyectos } from '../../../proyectos/useRepoProyectos';
-import { colores } from '../../../ui/colores';
+import { colores, tamanos } from '../../../ui/colores';
 
-function regionDe(m: MetadatosOrtofoto | null): Region | undefined {
-  const l = m?.limites;
-  if (!l) return undefined;
-  return {
-    latitude: (l.sur + l.norte) / 2,
-    longitude: (l.oeste + l.este) / 2,
-    latitudeDelta: Math.max(l.norte - l.sur, 0.002),
-    longitudeDelta: Math.max(l.este - l.oeste, 0.002),
-  };
-}
-
-/**
- * Mapa del proyecto. HU-02 · CA-02.1: la ortofoto se dibuja desde archivos locales sobre mapType="none",
- * así que se ve en modo avión. La captura de puntos y la capa de Google con señal llegan con HU-04.
- */
+/** Mapa del proyecto con sus árboles (HU-02, HU-04) y el botón «Capturar punto». */
 export default function Mapa() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const repo = useRepoProyectos();
+  const repoProyectos = useRepoProyectos();
+  const repoIndividuos = useRepoIndividuos();
   const [proyecto, setProyecto] = useState<ProyectoResumen | null>(null);
+  const [arboles, setArboles] = useState<IndividuoEnMapa[]>([]);
 
   useFocusEffect(
     useCallback(() => {
-      repo.listar().then((ps) => setProyecto(ps.find((p) => p.id === id) ?? null));
-    }, [repo, id]),
+      repoProyectos.listar().then((ps) => setProyecto(ps.find((p) => p.id === id) ?? null));
+      repoIndividuos.puntosDelProyecto(id).then(setArboles);
+    }, [repoProyectos, repoIndividuos, id]),
   );
 
-  const ref = proyecto?.mbtiles_ref;
-  if (!ref) {
-    return (
-      <View style={estilos.vacio}>
-        <Text style={estilos.texto}>Este proyecto todavía no tiene ortofoto.</Text>
-      </View>
-    );
-  }
-  const metadatos = leerMetadatos(ref) as MetadatosOrtofoto | null;
+  if (!proyecto) return <View style={estilos.contenedor} />;
 
+  const ultimo = arboles[arboles.length - 1];
   return (
-    <MapView style={estilos.mapa} provider={PROVIDER_GOOGLE} mapType="none" initialRegion={regionDe(metadatos)}>
-      <LocalTile pathTemplate={plantillaTeselas(ref, metadatos?.formato ?? 'png')} tileSize={256} />
-    </MapView>
+    <View style={estilos.contenedor}>
+      <MapaProyecto
+        mbtilesRef={proyecto.mbtiles_ref}
+        initialRegion={
+          !proyecto.mbtiles_ref && ultimo
+            ? { latitude: ultimo.lat, longitude: ultimo.lng, latitudeDelta: 0.003, longitudeDelta: 0.003 }
+            : undefined
+        }
+      >
+        {arboles.map((a) => (
+          <Marker
+            key={a.id}
+            coordinate={{ latitude: a.lat, longitude: a.lng }}
+            title={a.codigo}
+            description={a.precision_m !== null ? `Precisión ${a.precision_m.toFixed(1)} m` : undefined}
+            pinColor="green"
+          />
+        ))}
+      </MapaProyecto>
+      <View style={estilos.barra}>
+        <Text style={estilos.conteo}>
+          {arboles.length} {arboles.length === 1 ? 'árbol' : 'árboles'}
+        </Text>
+        <Pressable style={estilos.boton} onPress={() => router.push(`/proyecto/${id}/capturar`)} accessibilityRole="button">
+          <Text style={estilos.textoBoton}>📍 Capturar punto</Text>
+        </Pressable>
+      </View>
+    </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  mapa: { flex: 1 },
-  vacio: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  texto: { color: colores.gris, fontSize: 15, textAlign: 'center' },
+  contenedor: { flex: 1, backgroundColor: colores.fondo },
+  barra: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, backgroundColor: colores.fondo },
+  conteo: { fontSize: 17, fontWeight: '700', color: colores.texto },
+  boton: {
+    flex: 1,
+    backgroundColor: colores.verde,
+    borderRadius: 12,
+    minHeight: tamanos.altoTactil,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textoBoton: { color: '#fff', fontSize: tamanos.boton, fontWeight: '700' },
 });

@@ -1,7 +1,7 @@
 # HU-04 · Capturar punto
 
 **Épica:** E2. Captura del individuo
-**Prioridad:** M · **Sprint:** S1 · **Estado:** Lista para desarrollo
+**Prioridad:** M · **Sprint:** S1 · **Estado:** En revisión (PR)
 
 Como Contratista quiero marcar el árbol con el GPS para ubicarlo sin digitar coordenadas.
 

@@ -24,7 +24,13 @@
     "scheme": "silvatrack",
     "plugins": [
       "expo-router",
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "SilvaTrack usa tu ubicación para marcar dónde está cada árbol."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
