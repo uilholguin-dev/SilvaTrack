@@ -1,7 +1,7 @@
 # HU-03 · Ver panel
 
 **Épica:** E1. Proyectos y mapa sin conexión
-**Prioridad:** M · **Sprint:** S1 · **Estado:** Lista para desarrollo
+**Prioridad:** M · **Sprint:** S1 · **Estado:** En revisión (PR)
 
 Como Contratista quiero ver los proyectos con el total de individuos y su estado para saber el avance.
 

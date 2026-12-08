@@ -3,6 +3,7 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 /**
  * Esquema local (espejo de specs/datos/schema.sql). Cada historia agrega su migración.
  * v1 · HU-01: proyecto, e individuo con lo mínimo para contar árboles (HU-04 completa sus columnas).
+ * v2 · HU-03: intervencion con lo necesario para el estado del Panel (HU-10 completa sus columnas).
  */
 const MIGRACIONES: string[] = [
   `create table proyecto (
@@ -26,6 +27,19 @@ const MIGRACIONES: string[] = [
      deleted_at text,
      unique (proyecto_id, codigo)
    );`,
+  `create table intervencion (
+     id text primary key not null,
+     individuo_id text not null references individuo(id),
+     tipo_intervencion text not null,
+     fecha text not null,
+     estado_flujo text not null default 'borrador'
+       check (estado_flujo in ('borrador','revisado','exportado','ingreso','vb_interventor','aprobado',
+                               'no_aprobado_interventor','no_aprobado_funcionario','eliminado')),
+     created_at text not null default (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+     deleted_at text
+   );
+   create index intervencion_individuo on intervencion (individuo_id);
+   create index individuo_proyecto on individuo (proyecto_id);`,
 ];
 
 export async function migrar(db: SQLiteDatabase): Promise<void> {

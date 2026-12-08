@@ -1,7 +1,7 @@
 # HU-05 · Código automático
 
 **Épica:** E2. Captura del individuo
-**Prioridad:** M · **Sprint:** S1 · **Estado:** Lista para desarrollo
+**Prioridad:** M · **Sprint:** S1 · **Estado:** En revisión (PR)
 
 Como Contratista quiero que cada individuo reciba un código consecutivo (ARB-001) editable para no llevar la cuenta a mano.
 
@@ -15,6 +15,8 @@ Como Contratista quiero que cada individuo reciba un código consecutivo (ARB-00
 - CA-05.4 Dado que el último código es ARB-999, cuando creo un individuo, entonces recibe ARB-1000 (D-06).
 - CA-05.5 Dado un código editado fuera del formato (ARB-041A), cuando calculo el siguiente, entonces no cuenta para el consecutivo (D-06).
 - CA-05.6 Dado un código que solo cambia en mayúsculas o espacios, o que es de un individuo eliminado, cuando guardo, entonces se rechaza como repetido (D-06).
+
+> Alcance de este PR: la lógica del código y su validación. El campo editable en la ficha de captura se conecta con HU-04.
 
 ## Datos y reglas
 

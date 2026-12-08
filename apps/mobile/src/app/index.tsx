@@ -1,4 +1,4 @@
-import { MUNICIPIOS } from '@silvatrack/shared';
+import { MUNICIPIOS, textoDesglose, textoTotalArboles } from '@silvatrack/shared';
 import { Link, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -9,7 +9,7 @@ import { colores } from '../ui/colores';
 
 const etiquetaMunicipio = (codigo: string) => MUNICIPIOS.find((m) => m.codigo === codigo)?.etiqueta ?? codigo;
 
-/** Panel forestal (CONTRATO §13). HU-01 · CA-01.3: el proyecto nuevo aparece con 0 individuos. */
+/** Panel forestal (CONTRATO §13). HU-01 · CA-01.3 y HU-03 · CA-03.1: total de árboles y desglose por estado. */
 export default function Panel() {
   const repo = useRepoProyectos();
   const [proyectos, setProyectos] = useState<ProyectoResumen[]>([]);
@@ -33,9 +33,8 @@ export default function Panel() {
             <Text style={estilos.detalle}>
               Contrato {item.contrato} · {etiquetaMunicipio(item.municipio)}
             </Text>
-            <Text style={estilos.total}>
-              {item.total_individuos} {item.total_individuos === 1 ? 'árbol' : 'árboles'} en base
-            </Text>
+            <Text style={estilos.total}>{textoTotalArboles(item.total_individuos)}</Text>
+            {item.total_individuos > 0 ? <Text style={estilos.desglose}>{textoDesglose(item.conteos)}</Text> : null}
           </View>
         )}
       />
@@ -56,6 +55,7 @@ const estilos = StyleSheet.create({
   nombre: { fontSize: 17, fontWeight: '600', color: colores.texto },
   detalle: { color: colores.gris },
   total: { color: colores.verde, fontWeight: '600', marginTop: 4 },
+  desglose: { color: colores.gris, fontSize: 13 },
   boton: { margin: 16, backgroundColor: colores.verde, borderRadius: 12, padding: 16, alignItems: 'center' },
   textoBoton: { color: '#fff', fontSize: 16, fontWeight: '600' },
 });
