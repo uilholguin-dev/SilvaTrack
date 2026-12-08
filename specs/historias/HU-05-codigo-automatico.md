@@ -11,6 +11,10 @@ Como Contratista quiero que cada individuo reciba un código consecutivo (ARB-00
 
 - CA-05.1 Dado que el último código es ARB-041, cuando creo un individuo, entonces recibe ARB-042.
 - CA-05.2 Dado un código editado que ya existe en el proyecto, cuando guardo, entonces se rechaza.
+- CA-05.3 Dado un proyecto sin individuos, cuando creo el primero, entonces recibe ARB-001 (D-06).
+- CA-05.4 Dado que el último código es ARB-999, cuando creo un individuo, entonces recibe ARB-1000 (D-06).
+- CA-05.5 Dado un código editado fuera del formato (ARB-041A), cuando calculo el siguiente, entonces no cuenta para el consecutivo (D-06).
+- CA-05.6 Dado un código que solo cambia en mayúsculas o espacios, o que es de un individuo eliminado, cuando guardo, entonces se rechaza como repetido (D-06).
 
 ## Datos y reglas
 

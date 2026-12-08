@@ -18,6 +18,8 @@ Este repositorio sigue **Spec-Driven Development**. Antes de escribir código:
 - D-02 Mapas: Google Maps con señal y MBTiles sin señal; comuna y barrio por PostGIS (sin Geocoding API).
 - D-03 v1 con un solo rol: el Contratista. Flujo: borrador → revisado → exportado.
 - D-04 Flujo: spec → prueba en rojo → código → PR → CI → vista previa → merge → release.
+- D-05 Estado del individuo en el Panel = `estado_flujo` de su intervención más reciente; sin intervenciones = Borrador; eliminados no cuentan.
+- D-06 Código `ARB-` + 3 o más dígitos; siguiente = máximo + 1 sin reutilizar huecos; unicidad sin mayúsculas ni espacios, incluye eliminados.
 
 ## Idioma
 

@@ -8,6 +8,9 @@ Como Contratista quiero ver los proyectos con el total de individuos y su estado
 ## Criterios de aceptación
 
 - CA-03.1 Dado un proyecto con 242 individuos, cuando abro el Panel, entonces ve «242 árboles en base» y el desglose por estado.
+- CA-03.2 Dado un individuo con varias intervenciones, cuando abro el Panel, entonces cuenta en el estado de su intervención más reciente (D-05).
+- CA-03.3 Dado un individuo sin intervenciones, cuando abro el Panel, entonces cuenta como Borrador (D-05).
+- CA-03.4 Dado un individuo eliminado (`deleted_at`), cuando abro el Panel, entonces no se cuenta ni en el total ni en el desglose (D-05).
 
 ## Datos y reglas
 

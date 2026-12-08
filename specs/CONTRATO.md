@@ -87,6 +87,9 @@ Son 18 historias en 7 épicas. Cada criterio se escribe como Dado / Cuando / Ent
 **HU-03 · Ver panel (M).** Como Contratista quiero ver los proyectos con el total de individuos y su estado para saber el avance.
 
 - CA-03.1 Dado un proyecto con 242 individuos, cuando abro el Panel, entonces ve «242 árboles en base» y el desglose por estado.
+- CA-03.2 Dado un individuo con varias intervenciones, cuando abro el Panel, entonces cuenta en el estado de su intervención más reciente (D-05).
+- CA-03.3 Dado un individuo sin intervenciones, cuando abro el Panel, entonces cuenta como Borrador (D-05).
+- CA-03.4 Dado un individuo eliminado (`deleted_at`), cuando abro el Panel, entonces no se cuenta ni en el total ni en el desglose (D-05).
 
 ### E2. Captura del individuo
 
@@ -100,6 +103,10 @@ Son 18 historias en 7 épicas. Cada criterio se escribe como Dado / Cuando / Ent
 
 - CA-05.1 Dado que el último código es ARB-041, cuando creo un individuo, entonces recibe ARB-042.
 - CA-05.2 Dado un código editado que ya existe en el proyecto, cuando guardo, entonces se rechaza.
+- CA-05.3 Dado un proyecto sin individuos, cuando creo el primero, entonces recibe ARB-001 (D-06).
+- CA-05.4 Dado que el último código es ARB-999, cuando creo un individuo, entonces recibe ARB-1000 (D-06).
+- CA-05.5 Dado un código editado fuera del formato (ARB-041A), cuando calculo el siguiente, entonces no cuenta para el consecutivo (D-06).
+- CA-05.6 Dado un código que solo cambia en mayúsculas o espacios, o que es de un individuo eliminado, cuando guardo, entonces se rechaza como repetido (D-06).
 
 **HU-06 · Buscar especie (M).** Como Técnico quiero escribir parte del nombre común o científico y elegir la especie para registrarla sin errores.
 
@@ -670,7 +677,7 @@ Cada historia recorre los mismos 8 pasos, y el paso 5 (CI) es la única puerta h
 
 ## 16. Decisiones
 
-**Aprobadas por Uildeman Holguín el 3 de diciembre de 2026.** Estas cuatro decisiones quedan cerradas: cambiarlas exige un ADR y una nueva versión de este contrato.
+**D-01 a D-04 aprobadas por Uildeman Holguín el 3 de diciembre de 2026; D-05 y D-06, el 8 de diciembre de 2026.** Estas decisiones quedan cerradas: cambiarlas exige un ADR y una nueva versión de este contrato.
 
 | # | Decisión | Sección | Estado |
 | --- | --- | --- | --- |
@@ -678,6 +685,8 @@ Cada historia recorre los mismos 8 pasos, y el paso 5 (CI) es la única puerta h
 | D-02 | Mapas: Google Maps con señal y ortofoto MBTiles sin señal; comuna y barrio calculados en PostGIS | 14 | Aprobada |
 | D-03 | Alcance v1: un solo rol (Contratista), con el flujo Borrador → Revisado → Exportado | 2, 3 | Aprobada |
 | D-04 | Flujo de desarrollo: spec → prueba → código → PR → CI → vista previa → merge → release | 15 | Aprobada |
+| D-05 | Estado de un individuo en el Panel: el `estado_flujo` de su intervención más reciente; sin intervenciones cuenta como Borrador; los eliminados (`deleted_at`) no se cuentan | 3 (HU-03) | Aprobada |
+| D-06 | Código del individuo: `ARB-` + al menos 3 dígitos (ARB-999 → ARB-1000); el siguiente es el número más alto del proyecto + 1, sin reutilizar huecos; los códigos editados fuera del formato no cuentan para el consecutivo; la unicidad ignora mayúsculas y espacios e incluye los eliminados | 3 (HU-05), 4 | Aprobada |
 
 Costos que se deben prever antes del piloto: el plan Hobby de Vercel es solo para uso no comercial (Pro cuesta unos 20 USD al mes), y el plan gratuito de Supabase pausa los proyectos inactivos.
 
