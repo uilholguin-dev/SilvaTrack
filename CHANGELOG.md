@@ -5,6 +5,10 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) · Versiona
 ## [Sin publicar]
 
 ### Agregado
+- HU-02 · Cargar mapa MBTiles: validación del archivo, extracción de teselas (TMS a XYZ) con su metadata.json, carga al crear el proyecto o desde el Panel y pantalla de mapa sin conexión (CA-02.1 a CA-02.6, D-07).
+- Migración local v3: `proyecto.mbtiles_ref`.
+- `app.config.ts`: la clave de Google Maps para Android se lee de `EXPO_PUBLIC_GOOGLE_MAPS_ANDROID_KEY`.
+- `scripts/mbtiles-muestra.py`: genera un MBTiles de prueba sobre Medellín.
 - HU-03 · Ver panel: total de árboles y desglose por estado según la intervención más reciente (CA-03.1 a CA-03.4, D-05).
 - HU-05 · Código automático: consecutivo ARB-### editable y rechazo de códigos repetidos (CA-05.1 a CA-05.6, D-06). La pantalla de captura llega con HU-04.
 - Migración local v2: tabla `intervencion` con lo necesario para el estado del Panel.

@@ -1,7 +1,7 @@
 # HU-02 · Cargar mapa MBTiles
 
 **Épica:** E1. Proyectos y mapa sin conexión
-**Prioridad:** M · **Sprint:** S1 · **Estado:** Lista para desarrollo
+**Prioridad:** M · **Sprint:** S1 · **Estado:** En revisión (PR)
 
 Como Contratista quiero cargar un archivo .mbtiles para ver la ortofoto sin señal.
 

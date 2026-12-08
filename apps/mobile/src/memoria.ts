@@ -12,7 +12,7 @@ type IndividuoEnMemoria = {
 
 /** Base de datos en memoria para las pruebas. Implementa los mismos repositorios que SQLite. */
 export class AlmacenEnMemoria implements RepoProyectos, RepoIndividuos {
-  private proyectos: (ProyectoNuevo & { estado: 'activo' | 'cerrado' })[] = [];
+  private proyectos: (ProyectoNuevo & { estado: 'activo' | 'cerrado'; mbtiles_ref: string | null })[] = [];
   private individuos: IndividuoEnMemoria[] = [];
 
   async listar(): Promise<ProyectoResumen[]> {
@@ -30,7 +30,12 @@ export class AlmacenEnMemoria implements RepoProyectos, RepoIndividuos {
   }
 
   async insertar(proyecto: ProyectoNuevo): Promise<void> {
-    this.proyectos.push({ ...proyecto, estado: 'activo' });
+    this.proyectos.push({ ...proyecto, estado: 'activo', mbtiles_ref: null });
+  }
+
+  async guardarOrtofoto(proyectoId: string, ref: string): Promise<void> {
+    const p = this.proyectos.find((x) => x.id === proyectoId);
+    if (p) p.mbtiles_ref = ref;
   }
 
   async codigosDelProyecto(proyectoId: string): Promise<string[]> {

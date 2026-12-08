@@ -12,7 +12,7 @@ export class RepoProyectosSqlite implements RepoProyectos {
 
   async listar(): Promise<ProyectoResumen[]> {
     const proyectos = await this.db.getAllAsync<FilaProyecto>(
-      `select id, nombre, contrato, municipio, comuna, plantilla, fecha_inicio_contrato, estado
+      `select id, nombre, contrato, municipio, comuna, plantilla, fecha_inicio_contrato, estado, mbtiles_ref
          from proyecto
         where deleted_at is null
         order by created_at desc`,
@@ -49,6 +49,15 @@ export class RepoProyectosSqlite implements RepoProyectos {
       const r = resumirIndividuos(estados.get(p.id) ?? []);
       return { ...p, total_individuos: r.total, conteos: r.conteos };
     });
+  }
+
+  async guardarOrtofoto(proyectoId: string, ref: string): Promise<void> {
+    await this.db.runAsync(
+      `update proyecto set mbtiles_ref = ?, version = version + 1,
+              updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+        where id = ?`,
+      ref, proyectoId,
+    );
   }
 
   async insertar(p: ProyectoNuevo): Promise<void> {

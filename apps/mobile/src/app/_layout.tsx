@@ -16,6 +16,8 @@ export default function RootLayout() {
       >
         <Stack.Screen name="index" options={{ title: 'Panel forestal' }} />
         <Stack.Screen name="proyecto/nuevo" options={{ title: 'Nuevo proyecto' }} />
+        <Stack.Screen name="proyecto/[id]/ortofoto" options={{ title: 'Ortofoto' }} />
+        <Stack.Screen name="proyecto/[id]/mapa" options={{ title: 'Mapa' }} />
       </Stack>
     </SQLiteProvider>
   );

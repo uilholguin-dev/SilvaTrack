@@ -2,14 +2,14 @@ import { MUNICIPIOS, type ProyectoNuevo } from '@silvatrack/shared';
 import { randomUUID } from 'expo-crypto';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { crearProyecto } from '../../proyectos/crearProyecto';
 import { useRepoProyectos } from '../../proyectos/useRepoProyectos';
 import { colores } from '../../ui/colores';
 
 type Errores = Partial<Record<keyof ProyectoNuevo, string>>;
 
-/** HU-01 · Crear proyecto. La carga del MBTiles se agrega en HU-02. */
+/** HU-01 · Crear proyecto. HU-02: la ortofoto se puede cargar al crear (opcional, D-07). */
 export default function NuevoProyecto() {
   const repo = useRepoProyectos();
   const [nombre, setNombre] = useState('');
@@ -18,6 +18,7 @@ export default function NuevoProyecto() {
   const [fecha, setFecha] = useState('');
   const [errores, setErrores] = useState<Errores>({});
   const [guardando, setGuardando] = useState(false);
+  const [conOrtofoto, setConOrtofoto] = useState(false);
 
   async function guardar(confirmarContratoDuplicado = false) {
     setGuardando(true);
@@ -38,6 +39,8 @@ export default function NuevoProyecto() {
             { text: 'Crear', onPress: () => guardar(true) },
           ],
         );
+      } else if (conOrtofoto) {
+        router.replace(`/proyecto/${r.proyecto.id}/ortofoto`);
       } else {
         router.back();
       }
@@ -72,6 +75,10 @@ export default function NuevoProyecto() {
       <Campo etiqueta="Fecha de inicio del contrato" error={errores.fecha_inicio_contrato}>
         <TextInput style={[estilos.input, errores.fecha_inicio_contrato && estilos.inputError]} value={fecha} onChangeText={setFecha} placeholder="AAAA-MM-DD" keyboardType="numbers-and-punctuation" />
       </Campo>
+      <View style={estilos.fila}>
+        <Text style={estilos.etiqueta}>Cargar la ortofoto (.mbtiles) al crear</Text>
+        <Switch value={conOrtofoto} onValueChange={setConOrtofoto} />
+      </View>
       <Campo etiqueta="Plantilla">
         <Text style={estilos.fijo}>Estándar</Text>
       </Campo>
@@ -95,6 +102,7 @@ function Campo({ etiqueta, error, children }: { etiqueta: string; error?: string
 const estilos = StyleSheet.create({
   contenedor: { padding: 16, gap: 16, backgroundColor: colores.fondo },
   campo: { gap: 6 },
+  fila: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   etiqueta: { fontWeight: '600', color: colores.texto },
   input: { borderWidth: 1, borderColor: colores.borde, borderRadius: 8, padding: 12, fontSize: 16 },
   inputError: { borderColor: colores.error },

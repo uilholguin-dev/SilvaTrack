@@ -1,5 +1,5 @@
 import { MUNICIPIOS, textoDesglose, textoTotalArboles } from '@silvatrack/shared';
-import { Link, useFocusEffect } from 'expo-router';
+import { Link, router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { cargarPanel } from '../proyectos/panel';
@@ -35,6 +35,16 @@ export default function Panel() {
             </Text>
             <Text style={estilos.total}>{textoTotalArboles(item.total_individuos)}</Text>
             {item.total_individuos > 0 ? <Text style={estilos.desglose}>{textoDesglose(item.conteos)}</Text> : null}
+            <View style={estilos.acciones}>
+              {item.mbtiles_ref ? (
+                <Pressable onPress={() => router.push(`/proyecto/${item.id}/mapa`)} accessibilityRole="button">
+                  <Text style={estilos.accion}>Ver mapa</Text>
+                </Pressable>
+              ) : null}
+              <Pressable onPress={() => router.push(`/proyecto/${item.id}/ortofoto`)} accessibilityRole="button">
+                <Text style={estilos.accion}>{item.mbtiles_ref ? 'Cambiar ortofoto' : 'Cargar ortofoto'}</Text>
+              </Pressable>
+            </View>
           </View>
         )}
       />
@@ -56,6 +66,8 @@ const estilos = StyleSheet.create({
   detalle: { color: colores.gris },
   total: { color: colores.verde, fontWeight: '600', marginTop: 4 },
   desglose: { color: colores.gris, fontSize: 13 },
+  acciones: { flexDirection: 'row', gap: 20, marginTop: 8 },
+  accion: { color: colores.verde, fontWeight: '600' },
   boton: { margin: 16, backgroundColor: colores.verde, borderRadius: 12, padding: 16, alignItems: 'center' },
   textoBoton: { color: '#fff', fontSize: 16, fontWeight: '600' },
 });
