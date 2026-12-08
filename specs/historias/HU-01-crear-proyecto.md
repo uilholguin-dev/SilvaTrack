@@ -1,7 +1,7 @@
 # HU-01 · Crear proyecto
 
 **Épica:** E1. Proyectos y mapa sin conexión
-**Prioridad:** M · **Sprint:** S1 · **Estado:** Lista para desarrollo
+**Prioridad:** M · **Sprint:** S1 · **Estado:** En revisión (PR)
 
 Como Contratista quiero crear un proyecto con nombre, contrato, municipio y plantilla para organizar el inventario por contrato.
 
