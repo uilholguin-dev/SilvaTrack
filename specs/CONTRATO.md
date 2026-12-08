@@ -82,7 +82,11 @@ Son 18 historias en 7 épicas. Cada criterio se escribe como Dado / Cuando / Ent
 **HU-02 · Cargar mapa MBTiles (M).** Como Técnico quiero cargar un archivo .mbtiles para ver la ortofoto sin señal.
 
 - CA-02.1 Dado un .mbtiles válido de hasta 2 GB, cuando lo cargo, entonces el mapa se ve en modo avión.
-- CA-02.2 Dado un archivo que no es MBTiles, cuando lo cargo, entonces se rechaza con un mensaje claro.
+- CA-02.2 Dado un archivo que no es MBTiles (no es SQLite, le faltan las tablas `tiles` o `metadata`, o no tiene teselas), cuando lo cargo, entonces se rechaza con un mensaje claro.
+- CA-02.3 Dado un MBTiles vectorial (PBF), cuando lo cargo, entonces se rechaza porque el mapa solo dibuja imágenes PNG, JPG o WEBP (D-07).
+- CA-02.4 Dado un archivo de más de 2 GB, cuando lo cargo, entonces se rechaza antes de copiarlo (D-07).
+- CA-02.5 Dado un MBTiles válido, cuando se extrae, entonces cada tesela queda en `tiles/{proyecto}/{z}/{x}/{y}.{formato}` con la fila Y invertida (TMS a XYZ) y un `metadata.json` con formato, zooms y límites (D-07).
+- CA-02.6 Dado un proyecto ya creado sin ortofoto, cuando abro su tarjeta en el Panel, entonces puedo cargarla desde ahí (D-07).
 
 **HU-03 · Ver panel (M).** Como Contratista quiero ver los proyectos con el total de individuos y su estado para saber el avance.
 
@@ -633,7 +637,7 @@ Google Maps es el mapa base cuando hay señal. Sin señal, la app muestra la ort
 | Modo | Capa base | Cómo funciona |
 | --- | --- | --- |
 | En línea | Google Maps satélite o híbrido | `react-native-maps` con `provider={PROVIDER_GOOGLE}` y `mapType="hybrid"` |
-| Sin conexión | Ortofoto del proyecto (MBTiles) | Al importar, el .mbtiles se extrae a `documentDirectory/tiles/{proyecto}/{z}/{x}/{y}.png`, invirtiendo la fila Y (TMS a XYZ), y se dibuja con `<LocalTile>` sobre `mapType="none"` |
+| Sin conexión | Ortofoto del proyecto (MBTiles) | Al importar, el .mbtiles se extrae a `documentDirectory/tiles/{proyecto}/{z}/{x}/{y}.{png|jpg|webp}` (D-07), invirtiendo la fila Y (TMS a XYZ), y se dibuja con `<LocalTile>` sobre `mapType="none"` |
 | En línea + ortofoto | Google + MBTiles encima | El usuario activa la ortofoto como capa superpuesta para ver más detalle |
 | Panel web | Google Maps JavaScript API | `@vis.gl/react-google-maps` con un Map ID propio y marcadores agrupados (clustering) |
 
@@ -677,7 +681,7 @@ Cada historia recorre los mismos 8 pasos, y el paso 5 (CI) es la única puerta h
 
 ## 16. Decisiones
 
-**D-01 a D-04 aprobadas por Uildeman Holguín el 3 de diciembre de 2026; D-05 y D-06, el 8 de diciembre de 2026.** Estas decisiones quedan cerradas: cambiarlas exige un ADR y una nueva versión de este contrato.
+**D-01 a D-04 aprobadas por Uildeman Holguín el 3 de diciembre de 2026; D-05 a D-07, el 8 de diciembre de 2026.** Estas decisiones quedan cerradas: cambiarlas exige un ADR y una nueva versión de este contrato.
 
 | # | Decisión | Sección | Estado |
 | --- | --- | --- | --- |
@@ -687,6 +691,7 @@ Cada historia recorre los mismos 8 pasos, y el paso 5 (CI) es la única puerta h
 | D-04 | Flujo de desarrollo: spec → prueba → código → PR → CI → vista previa → merge → release | 15 | Aprobada |
 | D-05 | Estado de un individuo en el Panel: el `estado_flujo` de su intervención más reciente; sin intervenciones cuenta como Borrador; los eliminados (`deleted_at`) no se cuentan | 3 (HU-03) | Aprobada |
 | D-06 | Código del individuo: `ARB-` + al menos 3 dígitos (ARB-999 → ARB-1000); el siguiente es el número más alto del proyecto + 1, sin reutilizar huecos; los códigos editados fuera del formato no cuentan para el consecutivo; la unicidad ignora mayúsculas y espacios e incluye los eliminados | 3 (HU-05), 4 | Aprobada |
+| D-07 | Ortofoto MBTiles: se aceptan teselas PNG, JPG o WEBP (no vectoriales) de hasta 2 GB; se extraen a `tiles/{proyecto}/{z}/{x}/{y}.{formato}` con un `metadata.json` (formato, zooms, límites) y `mbtiles_ref` apunta a esa carpeta; la copia del .mbtiles se borra al terminar; se carga al crear el proyecto (opcional) o después desde su tarjeta en el Panel | 3 (HU-02), 14 | Aprobada |
 
 Costos que se deben prever antes del piloto: el plan Hobby de Vercel es solo para uso no comercial (Pro cuesta unos 20 USD al mes), y el plan gratuito de Supabase pausa los proyectos inactivos.
 

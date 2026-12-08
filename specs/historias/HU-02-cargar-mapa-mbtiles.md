@@ -10,7 +10,11 @@ Como Contratista quiero cargar un archivo .mbtiles para ver la ortofoto sin señ
 ## Criterios de aceptación
 
 - CA-02.1 Dado un .mbtiles válido de hasta 2 GB, cuando lo cargo, entonces el mapa se ve en modo avión.
-- CA-02.2 Dado un archivo que no es MBTiles, cuando lo cargo, entonces se rechaza con un mensaje claro.
+- CA-02.2 Dado un archivo que no es MBTiles (no es SQLite, le faltan las tablas `tiles` o `metadata`, o no tiene teselas), cuando lo cargo, entonces se rechaza con un mensaje claro.
+- CA-02.3 Dado un MBTiles vectorial (PBF), cuando lo cargo, entonces se rechaza porque el mapa solo dibuja imágenes PNG, JPG o WEBP (D-07).
+- CA-02.4 Dado un archivo de más de 2 GB, cuando lo cargo, entonces se rechaza antes de copiarlo (D-07).
+- CA-02.5 Dado un MBTiles válido, cuando se extrae, entonces cada tesela queda en `tiles/{proyecto}/{z}/{x}/{y}.{formato}` con la fila Y invertida (TMS a XYZ) y un `metadata.json` con formato, zooms y límites (D-07).
+- CA-02.6 Dado un proyecto ya creado sin ortofoto, cuando abro su tarjeta en el Panel, entonces puedo cargarla desde ahí (D-07).
 
 ## Datos y reglas
 

@@ -19,6 +19,7 @@ Este repositorio sigue **Spec-Driven Development**. Antes de escribir código:
 - D-03 v1 con un solo rol: el Contratista. Flujo: borrador → revisado → exportado.
 - D-04 Flujo: spec → prueba en rojo → código → PR → CI → vista previa → merge → release.
 - D-05 Estado del individuo en el Panel = `estado_flujo` de su intervención más reciente; sin intervenciones = Borrador; eliminados no cuentan.
+- D-07 Ortofoto: MBTiles ráster (PNG/JPG/WEBP) ≤ 2 GB, extraída a `tiles/{proyecto}/{z}/{x}/{y}.{formato}` + `metadata.json`; `mbtiles_ref` = esa carpeta.
 - D-06 Código `ARB-` + 3 o más dígitos; siguiente = máximo + 1 sin reutilizar huecos; unicidad sin mayúsculas ni espacios, incluye eliminados.
 
 ## Idioma
